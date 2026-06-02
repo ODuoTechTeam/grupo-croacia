@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /config
+Disallow: /includes
+Disallow: /database
+Disallow: /uploads/*.php
+
+Sitemap: https://clientes.oduo.com.br/croacia/sitemap.xml

@@ -1,0 +1,61 @@
+# Grupo Croácia — Apache rewrite + segurança + cache
+# Hospedagem: https://clientes.oduo.com.br/croacia/
+
+RewriteEngine On
+RewriteBase /croacia/
+
+# Bloqueia diretórios sensíveis
+RewriteRule ^config/ - [F,L]
+RewriteRule ^includes/ - [F,L]
+RewriteRule ^database/ - [F,L]
+
+# Bloqueia arquivos comuns sensíveis
+<FilesMatch "(^\.|\.(sql|md|log|bak|inc|json|env)$)">
+    Require all denied
+</FilesMatch>
+
+# Sitemap dinâmico
+RewriteRule ^sitemap\.xml$ index.php?page=sitemap [L]
+
+# URLs amigáveis
+RewriteRule ^equipamento/([a-z0-9\-]+)/?$ index.php?page=equipamento&slug=$1 [L,QSA]
+RewriteRule ^equipamentos/([a-z0-9\-]+)/?$ index.php?page=equipamentos&cat=$1 [L,QSA]
+RewriteRule ^equipamentos/?$ index.php?page=equipamentos [L,QSA]
+RewriteRule ^guindaste/([a-z0-9\-]+)/?$ index.php?page=guindaste&slug=$1 [L,QSA]
+RewriteRule ^guindastes/?$ index.php?page=guindastes [L,QSA]
+RewriteRule ^servicos/?$ index.php?page=servicos [L,QSA]
+RewriteRule ^sobre/?$ index.php?page=sobre [L,QSA]
+RewriteRule ^blog/categoria/([a-z0-9\-]+)/?$ index.php?page=blog&cat=$1 [L,QSA]
+RewriteRule ^blog/([a-z0-9\-]+)/?$ index.php?page=post&slug=$1 [L,QSA]
+RewriteRule ^blog/?$ index.php?page=blog [L,QSA]
+RewriteRule ^contato/?$ index.php?page=contato [L,QSA]
+RewriteRule ^trabalhe-conosco/?$ index.php?page=trabalhe-conosco [L,QSA]
+
+# Fallback: tudo que não é arquivo/dir vai pro index
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/croacia/admin
+RewriteRule ^([a-z0-9\-]+)/?$ index.php?page=$1 [L,QSA]
+
+# Compressão
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Cache
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/avif "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
+
+# Charset
+AddDefaultCharset UTF-8
+
+# Páginas de erro
+ErrorDocument 404 /croacia/index.php?page=404

@@ -1,0 +1,5 @@
+# Bloqueia execução de scripts em uploads
+<FilesMatch "\.(php|phtml|php5|php7|php8|pl|cgi|sh|asp|aspx)$">
+    Require all denied
+</FilesMatch>
+Options -ExecCGI

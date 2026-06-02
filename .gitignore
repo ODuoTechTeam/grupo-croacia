@@ -1,0 +1,96 @@
+# ============================================================
+# Grupo Croácia — .gitignore
+# ============================================================
+
+# ----- Secrets / configuração local (NÃO COMMITAR) -----
+config/database.php
+.env
+.env.*
+!.env.example
+
+# ----- Uploads do admin (mantém estrutura, ignora conteúdo) -----
+uploads/blog/*
+uploads/equipamentos/*
+uploads/guindastes/*
+!uploads/blog/.gitkeep
+!uploads/equipamentos/.gitkeep
+!uploads/guindastes/.gitkeep
+!uploads/.htaccess
+
+# ----- Dumps do banco com dados reais (mantém só o schema) -----
+database/dump-*.sql
+database/backup-*.sql
+database/update-*.sql
+
+# ----- IDE / Editores -----
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+.history/
+.fleet/
+nbproject/
+
+# ----- Sistema operacional -----
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ----- PHP / Composer (caso venha a usar no futuro) -----
+vendor/
+composer.phar
+.phpunit.result.cache
+.phpunit.cache/
+
+# ----- Logs e erros -----
+*.log
+error_log
+debug.log
+php_errors.log
+logs/
+
+# ----- Cache / temporários -----
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+*.orig
+*.rej
+.cache/
+
+# ----- Playwright / capturas locais -----
+.playwright-mcp/
+playwright-report/
+test-results/
+screenshots/
+home-*.png
+serv-*.png
+page-*.png
+*-screenshot.png
+
+# ----- Node / build (caso futuramente adicione bundler) -----
+node_modules/
+dist/
+build/
+.npm/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ----- Arquivos de processo / lockfile -----
+*.pid
+*.lock
+
+# ----- Documentos pessoais / handoff -----
+prompt-*.md
+handoff-*.zip
+*.zip
+*.tar.gz
+*.tar
